@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصيرة الأخصائي الاجتماعي</title>
+<style>
+body{margin:0;font-family:Arial;background:#f3f6f5;color:#123047}
+header{background:#123047;color:white;padding:25px;text-align:center}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+button{padding:14px;border:0;border-radius:10px;background:#176b63;color:white}
+section{display:none;background:white;margin:12px;padding:18px;border-radius:12px}
+section.active{display:block}
+input,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h2>بصيرة الأخصائي الاجتماعي</h2>
+<p>أدوات مهنية للفهم والتدخل والمتابعة</p>
+</header>
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('case')">ملف الحالة</button>
+<button onclick="show('lab')">مختبر الحالات</button>
+<button onclick="show('guide')">ماذا تفعل لو؟</button>
+<button onclick="show('reports')">التقارير والسجلات</button>
+<button onclick="show('fields')">مجالات العمل</button>
+<button onclick="show('academy')">الأكاديمية</button>
+<button onclick="show('library')">المكتبة</button>
+</nav>
+<main>
+<section id="home" class="active">
+<h3>مرحبًا بك في بصيرة</h3>
+<p>مساحة مهنية تساعد الأخصائي الاجتماعي على تنظيم العمل وفهم الحالات.</p>
+</section>
+<section id="case">
+<h3>ملف الحالة</h3>
+<input id="code" placeholder="رمز الحالة دون اسم حقيقي">
+<textarea id="problem" placeholder="وصف عام للمشكلة"></textarea>
+<textarea id="plan" placeholder="خطة التدخل والأهداف"></textarea>
+<button onclick="save('case')">حفظ المسودة</button>
+<p id="caseMsg"></p>
+</section>
+<section id="lab">
+<h3>مختبر الحالات</h3>
+<p>طالب أصبح منعزلًا وتراجع مستواه الدراسي. ما أول خطوة مهنية؟</p>
+<p>الاستماع إليه وفهم تجربته دون إصدار أحكام.</p>
+</section>
+<section id="guide">
+<h3>ماذا تفعل لو؟</h3>
+<p>عند ملاحظة الغياب المتكرر: تحققي من المعلومات، وافهمي الأسباب، وتواصلي وفق إجراءات المؤسسة، وضعي خطة متابعة.</p>
+<p>عند حدوث تنمر: احمي المتضرر، واتبعي إجراءات الحماية، واستمعي للأطراف بصورة منفصلة.</p>
+</section>
+<section id="reports">
+<h3>التقارير والسجلات</h3>
+<input id="title" placeholder="عنوان التقرير">
+<textarea id="report" placeholder="ملخص التقرير دون بيانات شخصية"></textarea>
+<button onclick="save('report')">حفظ التقرير</button>
+<p id="reportMsg"></p>
+</section>
+<section id="fields">
+<h3>مجالات العمل</h3>
+<p>المدرسة، الأسرة، الطفولة، المؤسسات الاجتماعية، الجمعيات، وتنمية المجتمع.</p>
+</section>
+<section id="academy">
+<h3>الأكاديمية</h3>
+<p>مهارات المقابلة المهنية والإصغاء والملاحظة والتخطيط والمتابعة.</p>
+</section>
+<section id="library">
+<h3>المكتبة</h3>
+<p>مساحة لإضافة المراجع والأدلة المهنية بعد التحقق منها.</p>
+</section>
+</main>
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function save(type){
+if(type==='case'){
+localStorage.setItem('baseera_case',JSON.stringify({code:code.value,problem:problem.value,plan:plan.value}));
+caseMsg.textContent='تم حفظ المسودة على الجهاز';
+}else{
+localStorage.setItem('baseera_report',JSON.stringify({title:title.value,report:report.value}));
+reportMsg.textContent='تم حفظ التقرير على الجهاز';
+}
+}
+</script>
+</body>
+</html>
